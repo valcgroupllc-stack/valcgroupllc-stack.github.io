@@ -6,6 +6,7 @@
 <title>Valc Group LLC</title>
 <meta name="description" content="Valc Group LLC is a privately held Delaware company engaged in proprietary digital asset trading and investment activities using company-owned capital. It has no clients and does not accept third-party funds.">
 <meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
   :root {
     --ink: #14161c;
@@ -26,12 +27,15 @@
   }
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 28px; }
   header { border-bottom: 3px solid var(--navy); padding: 44px 0 22px; }
-  .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .mark {
+    display: flex; align-items: center; gap: 14px;
     font-family: "Helvetica Neue", Arial, sans-serif;
     font-weight: 700; font-size: 26px; letter-spacing: 0.14em; color: var(--navy);
   }
   .mark span { color: var(--accent); }
+  .mark img { height: 52px; width: auto; display: block; }
+  .mark div { line-height: 1.2; }
   .lang { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; }
   .lang button {
     background: none; border: 0; padding: 4px 6px; cursor: pointer;
@@ -83,7 +87,7 @@
 
   <header>
     <div class="bar">
-      <div class="mark">VALC <span>GROUP</span> LLC</div>
+      <div class="mark"><img src="logo.png" alt="" width="44" height="52"><div>VALC <span>GROUP</span> LLC</div></div>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" id="btn-en" aria-pressed="true">EN</button>
         <button type="button" id="btn-es" aria-pressed="false">ES</button>
