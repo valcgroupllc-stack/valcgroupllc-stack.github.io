@@ -15,6 +15,19 @@
     --ground: #fbfbfc;
     --navy: #1d2a4d;
     --accent: #5b3fa0;
+    --head: #1d2a4d;
+    --box: #f3f1f9;
+  }
+  html[data-theme="dark"] {
+    --ink: #e8e9ee;
+    --soft: #a0a6b6;
+    --line: #2a2e3a;
+    --ground: #0f1116;
+    --navy: #c9d2ee;
+    --accent: #b49cf0;
+    --head: #e8e9ee;
+    --box: #1a1c26;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -36,12 +49,16 @@
   .mark span { color: var(--accent); }
   .mark img { height: 52px; width: auto; display: block; }
   .mark div { line-height: 1.2; }
+  .mark .lg-d { display: none; }
+  html[data-theme="dark"] .mark .lg-l { display: none; }
+  html[data-theme="dark"] .mark .lg-d { display: block; }
   .lang { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; }
   .lang button {
     background: none; border: 0; padding: 4px 6px; cursor: pointer;
     font: inherit; color: var(--soft); letter-spacing: 0.08em;
   }
-  .lang button[aria-pressed="true"] { color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--accent); }
+  .lang .theme { margin-left: 10px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--navy); font-size: 15px; line-height: 1; }
+  .lang button.l[aria-pressed="true"] { color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--accent); }
   .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tag {
     margin: 10px 0 0; font-family: "Helvetica Neue", Arial, sans-serif;
@@ -52,7 +69,7 @@
   p { margin: 0 0 18px; font-size: 18px; }
   .notice {
     margin: 34px 0; padding: 22px 24px;
-    border-left: 4px solid var(--accent); background: #f3f1f9;
+    border-left: 4px solid var(--accent); background: var(--box);
   }
   .notice h2 {
     margin: 0 0 12px; font-family: "Helvetica Neue", Arial, sans-serif;
@@ -87,10 +104,11 @@
 
   <header>
     <div class="bar">
-      <div class="mark"><img src="logo.png" alt="" width="44" height="52"><div>VALC <span>GROUP</span> LLC</div></div>
+      <div class="mark"><img class="lg-l" src="logo.png" alt="" width="44" height="52"><img class="lg-d" src="logo-dark.png" alt="" width="44" height="52"><div>VALC <span>GROUP</span> LLC</div></div>
       <div class="lang" role="group" aria-label="Language">
-        <button type="button" id="btn-en" aria-pressed="true">EN</button>
-        <button type="button" id="btn-es" aria-pressed="false">ES</button>
+        <button type="button" class="l" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" class="l" id="btn-es" aria-pressed="false">ES</button>
+        <button type="button" class="theme" id="btn-theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode">☾</button>
       </div>
     </div>
     <p class="tag" data-en>Proprietary digital asset trading</p>
@@ -167,6 +185,20 @@
     }
     en.addEventListener('click', function () { show('en'); });
     es.addEventListener('click', function () { show('es'); });
+    var th = document.getElementById('btn-theme'), root = document.documentElement;
+    function theme(dark) {
+      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      th.setAttribute('aria-pressed', dark);
+      th.textContent = dark ? '\u2600' : '\u263E';
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('valc-theme'); } catch (e) {}
+    theme(saved ? saved === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
+    th.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') !== 'dark';
+      theme(dark);
+      try { localStorage.setItem('valc-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
     document.querySelectorAll('.y').forEach(function (n) { n.textContent = new Date().getFullYear(); });
     if ((navigator.language || '').toLowerCase().indexOf('es') === 0) show('es');
   })();
